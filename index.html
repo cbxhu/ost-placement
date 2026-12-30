@@ -126,6 +126,42 @@ html[data-theme="dark"] .theme-toggle .theme-symbol{background:#3a3b30;color:#f4
 html[data-theme="dark"] .empty{color:#a4b0c4}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.theme-toggle,.theme-toggle .theme-symbol{transition:none}}
 
+
+/* Reviewer-first responsive applicant cards */
+@media(max-width:860px){
+ .tablewrap{overflow:visible}
+ table{display:block;min-width:0;width:100%}
+ thead{display:none}
+ tbody{display:grid;gap:11px;padding:11px}
+ tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--panel);box-shadow:0 4px 15px rgba(30,43,77,.035)}
+ tbody tr:hover{background:var(--panel)}
+ tbody td{display:flex;min-width:0;align-items:flex-start;justify-content:space-between;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+ tbody td:before{content:attr(data-label);color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;flex:0 0 auto;max-width:45%}
+ tbody td:first-child{grid-column:1/-1;padding:2px 0 11px;border-bottom:1px solid var(--line)}
+ tbody td:first-child:before{align-self:center}
+ tbody td:nth-child(8){grid-column:1/-1}
+ tbody td:nth-child(9){align-items:center}
+ tbody td:last-child{grid-column:1/-1;align-items:center;border-bottom:0;padding-bottom:0}
+ tbody td:last-child:before{align-self:center}
+ tbody td .candidate{min-width:0}
+ tbody td .candidate strong{font-size:12px}
+ tbody td .actions{justify-content:flex-end}
+ tbody td.reason-cell{display:block;line-height:1.55;color:var(--muted)}
+ tbody td.reason-cell:before{display:block;max-width:none;margin-bottom:5px}
+ tbody tr td[colspan]{display:block;grid-column:1/-1;border:0;padding:0}
+ tbody tr td[colspan]:before{display:none}
+ .footer{border-top:1px solid var(--line)}
+}
+@media(max-width:430px){
+ tbody{padding:8px;gap:9px}
+ tbody tr{padding:11px;gap:0 9px}
+ tbody td{font-size:10px;gap:5px}
+ tbody td:before{font-size:8px;max-width:42%}
+ .mini{font-size:9px;padding:7px 8px}
+}
+html[data-theme="dark"] tbody tr{background:var(--panel);border-color:var(--line)}
+html[data-theme="dark"] tbody tr:hover{background:#252f40}
+
 </style></head>
 <body><div class="shell">
 <aside class="sidebar"><div class="brand"><div class="brandmark">T</div>talentdesk</div><div class="workspace">Recruitment</div><nav class="nav"><button data-page="overview">▦ &nbsp; Overview</button><button data-page="applicants" class="active">♙ &nbsp; Applicants</button><button data-page="interviews">▣ &nbsp; Interviews</button><button data-page="calendar">◷ &nbsp; Calendar</button><button data-page="reports">▤ &nbsp; Reports</button></nav><div class="side-bottom"><div class="workspace">Workspace</div><nav class="nav"><button data-page="settings">⚙ &nbsp; Settings</button></nav><div class="user"><div class="avatar">GD</div><div><strong>Gauri Dixit</strong><small>Recruitment team</small></div></div></div></aside>
@@ -153,7 +189,7 @@ const candidates=[
 ];
 const initialCandidates=candidates.map(c=>({...c}));let nextId=13;const $=id=>document.getElementById(id);const fmt=n=>'₹'+n.toFixed(1)+' LPA';const cls=s=>({'New':'s-new','Shortlisted':'s-shortlisted','On hold':'s-hold','Rejected':'s-rejected','Scheduled':'s-scheduled'}[s]||'s-new');
 function metrics(){ $('totalMetric').textContent=candidates.length;$('shortMetric').textContent=candidates.filter(c=>c.status==='Shortlisted').length;$('holdMetric').textContent=candidates.filter(c=>c.status==='On hold').length;$('schedMetric').textContent=candidates.filter(c=>c.status==='Scheduled').length}
-function render(){let list=[...candidates],q=$('search').value.toLowerCase(),s=$('statusFilter').value,e=$('experienceFilter').value;list=list.filter(c=>(c.name+' '+c.role+' '+c.company+' '+c.location).toLowerCase().includes(q)&&(s==='All'||c.status===s)&&(e==='All'||(e==='0-3'?c.exp<3:e==='3-6'?c.exp>=3&&c.exp<6:c.exp>=6)));let sort=$('sort').value;if(sort==='exp')list.sort((a,b)=>b.exp-a.exp);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));$('rows').innerHTML=list.length?list.map(c=>`<tr><td><div class="candidate"><div class="avatar">${c.initials}</div><div><strong>${c.name}</strong><small>Candidate #${String(c.id).padStart(4,'0')}</small></div></div></td><td>${c.exp.toFixed(1)} yrs</td><td>${c.company}</td><td class="role">${c.role}</td><td>${c.location}</td><td class="money">${fmt(c.ctc)}</td><td>${c.tenure}</td><td style="max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${c.reason}">${c.reason}</td><td><span class="status ${cls(c.status)}">${c.status}</span></td><td><div class="actions"><button class="mini" onclick="profile(${c.id})">View</button><button class="more" onclick="actions(${c.id})" aria-label="Actions">···</button></div></td></tr>`).join(''):'<tr><td colspan="9"><div class="empty">No applicants match these filters.</div></td></tr>';$('resultCount').textContent=list.length+' applicants';$('showing').textContent='Showing '+list.length+' of '+candidates.length+' applicants';metrics()}
+function render(){let list=[...candidates],q=$('search').value.toLowerCase(),s=$('statusFilter').value,e=$('experienceFilter').value;list=list.filter(c=>(c.name+' '+c.role+' '+c.company+' '+c.location).toLowerCase().includes(q)&&(s==='All'||c.status===s)&&(e==='All'||(e==='0-3'?c.exp<3:e==='3-6'?c.exp>=3&&c.exp<6:c.exp>=6)));let sort=$('sort').value;if(sort==='exp')list.sort((a,b)=>b.exp-a.exp);if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));$('rows').innerHTML=list.length?list.map(c=>`<tr><td data-label="Candidate"><div class="candidate"><div class="avatar">${c.initials}</div><div><strong>${c.name}</strong><small>Candidate #${String(c.id).padStart(4,'0')}</small></div></div></td><td data-label="Experience">${c.exp.toFixed(1)} yrs</td><td data-label="Company">${c.company}</td><td data-label="Designation" class="role">${c.role}</td><td data-label="Location">${c.location}</td><td data-label="Current CTC" class="money">${fmt(c.ctc)}</td><td data-label="Tenure">${c.tenure}</td><td data-label="Reason for change" class="reason-cell" title="${c.reason}">${c.reason}</td><td data-label="Status"><span class="status ${cls(c.status)}">${c.status}</span></td><td data-label="Actions"><div class="actions"><button class="mini" onclick="profile(${c.id})">View profile</button><button class="more" onclick="actions(${c.id})" aria-label="Actions">···</button></div></td></tr>`).join(''):'<tr><td colspan="10"><div class="empty">No applicants match these filters.</div></td></tr>';$('resultCount').textContent=list.length+' applicants';$('showing').textContent='Showing '+list.length+' of '+candidates.length+' applicants';metrics()}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
 function openModal(title,body,buttons){$('modalTitle').textContent=title;$('modalBody').innerHTML=body;$('modalFoot').innerHTML=buttons||'<button class="secondary" onclick="closeModal()">Close</button>';$('overlay').classList.add('show')}
 function closeModal(){$('overlay').classList.remove('show')}
