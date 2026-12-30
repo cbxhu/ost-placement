@@ -17,9 +17,12 @@ jobs:
         run: |
           sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d' > /tmp/dashboard.js
           node --check /tmp/dashboard.js
+          node --check sw.js
       - name: Verify required SPA and persistence features
         run: |
           grep -q "ost-talentdesk-demo-v3" index.html
           grep -q "function pageNav" index.html
           grep -q "function csvExport" index.html
           grep -q "function resetDemo" index.html
+          grep -q "navigator.serviceWorker.register" index.html
+          grep -q "talentdesk-shell-v1" sw.js
