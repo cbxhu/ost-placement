@@ -1,0 +1,25 @@
+name: Validate TalentDesk dashboard
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check dashboard JavaScript syntax
+        run: |
+          sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d' > /tmp/dashboard.js
+          node --check /tmp/dashboard.js
+      - name: Verify required SPA and persistence features
+        run: |
+          grep -q "ost-talentdesk-demo-v3" index.html
+          grep -q "function pageNav" index.html
+          grep -q "function csvExport" index.html
+          grep -q "function resetDemo" index.html
