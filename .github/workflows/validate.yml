@@ -15,7 +15,8 @@ jobs:
           node-version: 22
       - name: Check dashboard JavaScript syntax
         run: |
-          sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d' > /tmp/dashboard.js
+          node -e "const fs=require('fs');const html=fs.readFileSync('index.html','utf8');const scripts=[...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m=>m[1]).join('\\n');fs.writeFileSync('/tmp/dashboard.js',scripts)"
+          node --check /tmp/dashboard.js
           node --check /tmp/dashboard.js
           node --check sw.js
       - name: Verify required SPA and persistence features
