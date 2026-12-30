@@ -1,20 +1,27 @@
 # TalentDesk — OST Placement assignment
 
-A recruiter-facing applicant management dashboard built as a self-contained static web app.
+A recruiter-facing applicant management dashboard built as a no-build, single-page web application.
 
-## Run locally
-Open `index.html` in a browser. No build step, package installation, API, or external database is required.
+## Run
+Open `index.html` in a modern browser, or serve the repository root with any static web host. No package install or build step is required.
 
-## Included in the sample
-- 12 fictional candidate records (all data is illustrative)
-- Applicant pipeline summary metrics
-- Search, status and experience filters; sorting
-- Candidate profile details including reason for change
-- Shortlist, hold, reject and schedule interview actions
-- Add-applicant flow
+## Features
+- Overview metrics and candidate pipeline distribution
+- Applicant table with name, experience, current company, designation, location, CTC, tenure, reason for change and status
+- Search, status/experience filters and sorting
+- Candidate profile modal
+- Add applicant and manage status (New, Shortlisted, On hold, Rejected, Scheduled)
+- Interview scheduling with date, time and round; upcoming interview list and calendar view
+- Reports and CSV export
+- Settings page with sample-data reset
 - Responsive layout for desktop and mobile
+- Client-side navigation: opening views and using dashboard actions does not navigate/reload the document
 
-## Notes
-- Candidate data and actions are held in browser memory and reset on refresh.
-- Interview scheduling is a prototype interaction, not a calendar integration.
-- No real applicant personal data is used.
+## Persistence
+Candidate changes are saved to browser `localStorage` and survive page reloads in the same browser profile on the same device. This is a standalone sample assignment: local changes are not synchronized between reviewers/devices and there is no shared backend.
+
+## Sample data
+All 12 applicant records and the example interview records are fictional and illustrative. Do not use them as real applicant records.
+
+## Validation
+GitHub Actions workflow `.github/workflows/validate.yml` checks the embedded JavaScript syntax and key SPA/persistence features on pushes to `main`.
